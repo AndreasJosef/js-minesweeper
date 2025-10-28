@@ -1,0 +1,87 @@
+:root {
+    --gray-100: #717a81;
+    --gray-300: #5c5c5c;
+    --gray-500: #181818;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: sans-serif;
+    background-color: rgb(164, 164, 164);
+    padding-block-start: 5rem;
+    padding-inline: 8rem;
+}
+
+.layout-page {
+    padding: 2rem;
+}
+
+h1 {
+    margin-block-end: 1rem;
+}
+
+.row {
+    display: flex;
+}
+
+nav {
+    margin-block: 1rem;
+}
+
+nav button {
+    padding-inline: 1rem;
+    padding-block: .5rem;
+    inline-size: auto;
+    aspect-ratio: initial;
+    border: none;
+}
+
+nav button:first-child {
+    border: none;
+}
+
+button {
+    aspect-ratio: 1/1;
+    font-size: 18px;
+    outline: none;
+    background-color: var(--gray-300);
+    border: none;
+}
+
+/* button[id$="-0"] {
+}
+
+button[id^="0-"] {
+} */
+
+
+.is-open {
+    background-color: rgb(80, 80, 80);
+    border: none;
+}
+
+button {
+    border-block-end: 4px solid var(--gray-500);
+    border-inline-end: 4px solid var(--gray-500);
+    border-block-start: 4px solid gainsboro;
+    border-inline-start: 4px solid gainsboro;
+    border-style: inset;
+}
+
+button:hover {
+    cursor: pointer;
+    /* background-color: gray; */
+}
+
+
+#game {
+    display: grid;
+    grid-template-columns: repeat(8, auto);
+    width: 400px;
+    padding: 1rem;
+}

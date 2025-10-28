@@ -1,0 +1,63 @@
+@layer tokens {
+  :root {
+
+    /* Raw Colors */
+    --gray-100: #788088;
+    --gray-200: #707880;
+    --gray-300: #4C545C;
+    --gray-400: #464E56;
+    --gray-500: #384048;
+    --gray-900: #222A32;
+
+    /* Surfaces & text */
+    --surface-page: var(--gray-100);
+    --surface-card: #ffffff;
+    --ink-primary: #0f172a;
+    --ink-muted: #334155;
+
+    /* Brand */
+    --brand-600: #27547d;
+    --brand-500: #2f6aa0;
+    --accent-500: #26c793;
+
+    /* Links */
+    --link: var(--brand-600);
+    --link-hover: var(--brand-500);
+
+    /* Type scale (just enough) */
+    --step-0: clamp(1rem, .9rem + .5vw, 1.125rem);
+    --step-1: clamp(1.25rem, 1.1rem + .8vw, 1.5rem);
+    --step-3: clamp(2rem, 1.6rem + 1.5vw, 2.8rem);
+
+    /* Radius */
+    --radius-md: .75rem;
+
+    /* Spacing Scale; use for gaps/margins */
+    --space-1: 0.5rem;
+    --space-2: 0.75rem;
+    --space-3: 1rem;
+    --space-4: 1.5rem;
+    --space-5: 2rem;
+    --space-6: 3rem;
+
+    /* Layout Rails: gutters + max-widths (page frame)*/
+    --gutter: clamp(1rem, 1rem + 1vw, 5rem);
+
+    --content: 400px;
+    --content-wide: 80rem;
+    --content-narrow: 48rem;
+
+    /* Grid/Column Defaults */
+    --grid-gap: var(--space-3);
+    --grid-min: 16rem;
+    --columns-gap: var(--space-4);
+    --sidebar: 18rem;
+
+    /* Column/Row Switcher */
+    --switcher-gap: var(--space-4);
+    --switcher-text-min: 28rem;
+    --switcher-text-max: 60ch;
+    --switcher-media-min: 22rem;
+    --switcher-media-max-single: 20rem;
+  }
+}

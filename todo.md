@@ -1,0 +1,1 @@
+- [ ] make decouple grid size and mine count 

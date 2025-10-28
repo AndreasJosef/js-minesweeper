@@ -1,0 +1,21 @@
+:where(.minefield) {
+    --field-surface: var(--gray-300);
+
+    --field-surface-open: var(--gray-500);
+
+    display: grid;
+}
+
+:where(.minefield[data-layout="8-col"]) {
+    grid-template-columns: repeat(8, 1fr);
+}
+
+:where(.minefield__field) {
+    aspect-ratio: 1 / 1;
+    border-radius: none;
+    background-color: var(--field-surface);
+}
+
+:where(.minefield__field[data-state="open"]) {
+    background-color: var(--field-surface-open);
+}
