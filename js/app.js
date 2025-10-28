@@ -26,6 +26,9 @@ gameContainer.addEventListener('click', e => {
 
     const field = e.target.id.split('-');
 
+    // dev toggle to open fields quickly
+    e.target.setAttribute('data-state', 'open');
+
     let x = parseInt(field[0]);
     let y = parseInt(field[1]);
 
@@ -44,8 +47,9 @@ gameContainer.addEventListener('contextmenu', e => {
 function createFieldElement(field){
 
     let button = document.createElement('button');
+    
     button.id = `${field.x}-${field.y}`
-    button.classList.add('minefield__field')
+    button.classList.add('minefield__field');
 
     return button
 }
