@@ -5,6 +5,19 @@
 
     background-color: var(--game-background);
     padding: var(--space-2);
+
+    --field-surface-open: var(--gray-500);
+    --field-border-light: var(--gray-100);
+    --field-border-dark: var(--gray-900);
+
+    --field-border-size: 4px;
+    --field-border-size-lg: 6px;
+
+    /* Styles */
+    border-inline-end: var(--field-border-size-lg) solid var(--field-border-dark);
+    border-block-end: var(--field-border-size-lg) solid var(--field-border-dark);
+    border-inline-start: var(--field-border-size-lg) solid var(--field-border-light);
+    border-block-start: var(--field-border-size-lg) solid var(--field-border-light);
 }
 
 :where(.minesweeper-game__title){
