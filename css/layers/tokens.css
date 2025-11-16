@@ -10,9 +10,10 @@
     --gray-900: #222A32;
 
     /* Surfaces & text */
-    --surface-page: var(--gray-100);
+    --surface-page: #111;
     --surface-card: #ffffff;
     --ink-primary: #0f172a;
+    --ink-light: #fff;
     --ink-muted: #334155;
 
     /* Brand */

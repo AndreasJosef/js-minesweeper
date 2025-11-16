@@ -5,10 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <script type="module" src="./js/app.js" defer></script>
     <link rel="stylesheet" href="./css/app.css">
+    <script type="module" src="./js/app.js" defer></script>
 
-    <title>JS Minesweeper</title>
+    <title>Minesweeper JS</title>
 
 </head>
 
@@ -17,7 +17,10 @@
     <div class="layout-page">
         <div class="layout-page__container">
             <main class="minesweeper-game">
-                <h1 class="minesweeper-game__title">Minesweeper</h1>
+                <header class="minesweeper-game__controls">
+                    <h1 class="minesweeper-game__title">MinesweeperJS</h1>
+                    <button id="restart">Restart</button>
+                </header>
                 <div id="game" class="minefield"></div>
             </main>
         </div>
