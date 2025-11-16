@@ -4,6 +4,7 @@ class Field {
         this.x = x;
         this.y = y;
         this.value = value;
+        this.isShown = false;
     }
 
     getValue() {
@@ -23,14 +24,20 @@ class Game extends EventTarget {
 
         this.gameSize = 0;
         this.mineCount = 0;
+        this.gameStatus = null;
 
         this.fields = [];
+
+        this.fieldsUpdated = [];
+
+        this.loosingField = null;
     }
 
     newGame(size, mines) {
 
         if (this.fields.length) {
             this.fields = [];
+            this.fieldsUpdated = [];
         }
 
         this.gameSize = size;
@@ -45,18 +52,68 @@ class Game extends EventTarget {
         // place mines and calc hints
         this.#placeMines();
 
+        this.gameStatus = 'ready';
+        
+        this.#publishEvent("ready", this.fields.slice());
+
+        console.log(this.fields)
+
     }
 
     makeMove(x, y) {
-        const fieldValue = this.#getValue(x,y);
+
+        const field = this.fields.find(field => field.x === x && field.y === y);
+
+        console.log(field);
+
+        if (this.gameStatus !== 'ready') return;
+
+        
 
         // If bomb is hit game is over
-        if (fieldValue === -1){
-            console.log("Game over")
-            return;
-        }
+        if (field.value === -1){
 
-        console.log(fieldValue)
+            this.gameStatus = 'finished';
+            field.isOpen = true;
+
+            this.loosingField = field;
+
+            this.fields.forEach(field => {
+
+                field.isOpen = true;
+                this.fieldsUpdated.push(field);
+
+            })
+            
+            this.#publishEvent('update', {message: 'game-over', fields: this.fieldsUpdated, loosingField: this.loosingField});
+
+            return;
+        } 
+
+        if (!field.isOpen) {
+            field.isOpen = true; 
+            this.fieldsUpdated.push(field);
+        }
+        
+        // Open neighbours when clicking on empty field
+        if (field.value === 0) this.#openAdjacentFields(field);
+
+
+        if (this.#getRemainingCount() === 0) {
+            this.gameStatus = 'finished';
+
+            let mines = this.fields.filter(field => field.value === -1);
+
+            this.#publishEvent('update', {message: 'win', fields: mines});
+
+            return
+             
+        };
+
+        this.#publishEvent('update', {message: '', fields: this.fieldsUpdated.slice()});
+
+        // Clean up 
+        this.fieldsUpdated = [];
     }
 
     // Private Methods
@@ -97,7 +154,13 @@ class Game extends EventTarget {
 
         })
 
-        this.#publishEvent("ready", this.#getFields());
+    }
+
+    #getRemainingCount() {
+        let fields = this.#getFields();
+        let remaining = fields.filter(field => field.value >= 0 && !field.isOpen );
+
+        return remaining.length;
     }
 
     #getAdjacentFields(field) {
@@ -194,6 +257,25 @@ class Game extends EventTarget {
 
     }
 
+    #openAdjacentFields(field) {
+        let neighbours = this.#getAdjacentFields(field);
+
+        neighbours.forEach(idx => {
+            let field = this.fields[idx];
+
+            if (field.isOpen || field.value === -1) return 
+
+            field.isOpen = true;
+            this.fieldsUpdated.push(field);
+
+            if (field.value == 0) {
+
+                this.#openAdjacentFields(field);
+            }
+
+        })
+    }
+
     #getFields() {
         return this.fields.slice();
     }
@@ -207,43 +289,12 @@ class Game extends EventTarget {
         this.fields.find(field => field.x == x && field.y == y).setValue(value);
     }
 
-    #addValue(field, value) {
-        let idx = this.fields.indexOf(field);
-
-        this.fields[idx].value += value;
-    }
-
     #publishEvent(type, payload) {
         this.dispatchEvent(new CustomEvent(type, { detail: payload }))
     }
 }
 
+// Create and expose singleton so I can use the same state accross the app
 const gameState = new Game();
 
 export default gameState;
-
-
-    // openNeighbours(field) {
-    //     const neighbours = this.getNeighbours(field);
-
-    //     neighbours.forEach(neighbour => {
-    //         let value = this.getFieldValue(neighbour);
-
-    //         if (value === -1 || value >= 9) return;
-
-    //         else if (value === 0) {
-    //             this.openField(neighbour);
-    //             this._publishEvent("open", { field: neighbour, value: this.getFieldValue(neighbour)-9 });
-                
-    //             this.openNeighbours(neighbour);
-    //         }
-
-    //         else {
-    //             this.openField(neighbour);
-
-    //             this._publishEvent("open", { field: neighbour, value: this.getFieldValue(neighbour)-9 });
-    //         }
-    //     })
-
-    //     console.log(this.getMinefield())
-    // }
