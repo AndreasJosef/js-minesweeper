@@ -10,6 +10,13 @@
     --field-border-size: 4px;
     --field-border-size-lg: 6px;
 
+    --field-blue: #7CC7FF;
+    --field-green: #66C266;
+    --field-pink: #FF7788;
+
+    --icon-flag: url('../../assets/flag-icon-2.svg');
+    --icon-mine: url('../../assets/mine.svg');
+
     /* Component Layout */
     display: grid;
 
@@ -36,6 +43,8 @@
     aspect-ratio: 1 / 1;
     border-radius: none;
     background-color: var(--field-surface);
+    font-weight: 800;
+    font-size: 18px;
 
     border-style: inset;
 
@@ -45,11 +54,37 @@
     border-block-start: var(--field-border-size) solid var(--field-border-light);
 }
 
+:where(.minefield__field--blue) {
+    color: var(--field-blue);
+}
+
+:where(.minefield__field--green) {
+    color: var(--field-green);
+}
+
+:where(.minefield__field--pink) {
+    color: var(--field-pink);
+}
+
+:where(.minefield__field--flag) {
+    background-image: var(--icon-flag);
+    background-size: 60%;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+:where(.minefield__field--mine) {
+    background-image: var(--icon-mine);
+    background-size: 60%;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
 :where(.minefield__field:hover) {
     background-color: var(--field-surface-hover);
 }
 
-:where(.minefield__field[data-state="open"]) {
+:where(.minefield__field[data-state-open="true"]) {
     background-color: var(--field-surface-open);
     border-style: initial;
     border-inline-start: 2px solid black;
@@ -58,10 +93,17 @@
     transition: all 200ms ease-in;
 }
 
-:where(.minefield__field[id^="0-"][data-state="open"]) {
+:where(.minefield__field[id^="field-0-"][data-state-open="true"]) {
     border-block-start: 0;
 }
 
-:where(.minefield__field[id$="-0"][data-state="open"]) {
+:where(.minefield__field[id$="-0"][data-state-open="true"]) {
     border-inline-start: 0;
+}
+
+
+
+/* State triggered Classes */
+.field--looser {
+    background-color: red;
 }
